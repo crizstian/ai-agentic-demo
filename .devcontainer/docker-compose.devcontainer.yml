@@ -7,7 +7,9 @@ services:
   ai-agentic-demo:
     # --- Option A: Pull from registry (recommended after CI publishes) ---
     image: crizstian/ai-dev-platform:${IMAGE_TAG:-v0.0.17}
-
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
     # --- Option B: Local build via Docker Bake ---
     # First build: docker buildx bake ai-agents -f /path/to/ai-dev-platform/images/docker-bake.hcl
     # Then use:

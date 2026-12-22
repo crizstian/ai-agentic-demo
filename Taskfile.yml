@@ -33,32 +33,66 @@ tasks:
     cmds:
       - docker exec -it {{.PROJECT}} bash
 
+  # ─── App ──────────────────────────────────────────────────────────────────
+
+  app:install:
+    desc: "Install Python dependencies"
+    cmds:
+      - pip install -r requirements-dev.txt
+
+  app:seed:
+    desc: "Seed the database"
+    cmds:
+      - python -m scripts.seed
+
+  app:run:
+    desc: "Start DemoBank locally (port 3000)"
+    cmds:
+      - python -m app.server
+
+  app:compose:
+    desc: "Start all 3 services with Docker Compose"
+    cmds:
+      - docker compose up --build
+
   # ─── Quality ──────────────────────────────────────────────────────────────
 
-  quality:lint:
-    desc: "Run linter"
+  quality:scan:
+    desc: "Run Semgrep SAST scan with demo rules"
     cmds:
-      - echo "Configure linter for your stack"
-
-  quality:format:
-    desc: "Run formatter"
-    cmds:
-      - echo "Configure formatter for your stack"
+      - semgrep scan --config .semgrep.yml app/
 
   quality:all:
-    desc: "Run all quality checks"
-    deps: [quality:lint, quality:format]
+    desc: "Run all quality checks (scan + test)"
+    deps: [quality:scan, test:unit]
 
   # ─── Testing ──────────────────────────────────────────────────────────────
 
   test:unit:
-    desc: "Run unit tests"
+    desc: "Run pytest with JUnit XML output for Harness TI"
     cmds:
-      - echo "Configure test runner for your stack"
+      - pytest
+
+  test:smoke:
+    desc: "Run smoke test against running app"
+    cmds:
+      - bash scripts/smoke-test.sh
 
   test:all:
     desc: "Run all tests"
     deps: [test:unit]
+
+  # ─── Demo ─────────────────────────────────────────────────────────────────
+
+  demo:reset:
+    desc: "Reset app to STATE 0 for demo"
+    cmds:
+      - bash scripts/demo-reset.sh --db --commit
+
+  demo:attack:
+    desc: "Run Act 5 attack chain script"
+    cmds:
+      - bash scripts/attack-chain.sh
 
   # ─── AI Environment ──────────────────────────────────────────────────────
 
@@ -167,4 +201,6 @@ tasks:
   clean:
     desc: "Clean build artifacts"
     cmds:
-      - echo "Configure clean targets for your stack"
+      - rm -rf test-results/ coverage/ __pycache__/ .pytest_cache/
+      - find . -name "*.pyc" -delete
+      - find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true

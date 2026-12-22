@@ -1,10 +1,37 @@
+# Runtime artifacts
 node_modules
 .venv
 __pycache__
 *.pyc
 .pytest_cache
 test-results
-.git
 coverage
 .env
 *.db
+
+# Version control
+.git
+.gitignore
+
+# Documentation (not needed in image)
+docs/
+CHANGELOG.md
+README.md
+
+# Infrastructure configs (not needed in image)
+deploy/
+.harness/
+
+# AI tooling configs
+.claude/
+.mcp.json
+opencode.json
+.augment/
+
+# Demo/dev tooling (not needed in image)
+.semgrep.yml
+Taskfile.yml
+docker-compose.yml
+
+# OS artifacts
+.DS_Store

@@ -65,7 +65,7 @@ debe conocer y respetar. Actualizadas conforme se toman nuevas decisiones.
 ## Reset & Demo
 
 - SIEMPRE usar `scripts/demo-reset.sh --db --commit --push`, nunca git checkout manual
-- Reset preserva: docs/, deploy/, .harness/, scripts/, policies/
+- Reset preserva: docs/, deploy/, .harness/, scripts/
 - Reset borra: app/routes/ai_assistant.py
 - Reset restaura desde main: app/*.py, templates, static, requirements.txt
 - Harness Code pipeline (`_HC`) y GitHub pipeline no correr simultaneamente
